@@ -5,19 +5,15 @@ class pdfMaker():
 	head3Font = ImageFont.truetype("micross.ttf", 50)
 	head2Font = ImageFont.truetype("micross.ttf", 65)
 	head1Font = ImageFont.truetype("micross.ttf", 80)
-	def __init__(self, txtfile):
-		self.txtfile = txtfile
-		self.txt = ""
+	def __init__(self, text):
+		self.text = text
 		self.imgs = []
 		self.processedImgs = []
 		self.pages = []
 		self.lines = []
 
 	def txtRead(self):
-		with open(self.txtfile, "r")as file:
-			self.txt = file.read()
-			file.seek(0)
-			self.lines = file.readlines()
+		self.lines = self.text.split("\n")
 		num = 0
 		for line in self.lines:
 			if "//" in line:
@@ -42,38 +38,9 @@ class pdfMaker():
 			textColor = (0,0,0)
 		return textColor
 
-	def hexToRGB(self, hexcode):
-		rr = hexcode[0:2]
-		gg = hexcode[2:4]
-		bb = hexcode[4:6]
-		val = [rr, gg, bb]
-		RGB = [0,0,0]
-		for color in range(3):
-			for i in range(2):
-				try:
-					if i == 0:
-						RGB[color] += int(val[color][i])*16
-					elif i == 1:
-						RGB[color] += int(val[color][i])
-				except:
-					num = 0
-					if val[color][i] == "a":
-						num = 10
-					if val[color][i] == "b":
-						num = 11
-					if val[color][i] == "c":
-						num = 12
-					if val[color][i] == "d":
-						num = 13
-					if val[color][i] == "e":
-						num = 14
-					if val[color][i] == "f":
-						num = 15
-					if i == 0:
-						RGB[color] += num*16
-					elif i == 1:
-						RGB[color] += num
-		return tuple(RGB)
+	def hexToRGB(self, hexcode:str):
+		r,g,b = hexcode[:2], hexcode[2:4], hexcode[4:]
+		return (int(r, 16), int(g, 16), int(b, 16))
 
 	def backGround(self):
 		background = None
@@ -104,6 +71,39 @@ class pdfMaker():
 			elif "#" in line:
 				draw.text((10,y), line[2:], font=pdfMaker.head1Font, fill=self.textColor())
 				y += 85
+			elif "-" in line:
+				draw.text((25,y), f"● {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "1" in line:
+				draw.text((25,y), f"1 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "2" in line:
+				draw.text((25,y), f"2 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "3" in line:
+				draw.text((25,y), f"3 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "4" in line:
+				draw.text((25,y), f"4 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "5" in line:
+				draw.text((20,y), f"5 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "6" in line:
+				draw.text((25,y), f"6 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "7" in line:
+				draw.text((25,y), f"7 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "8" in line:
+				draw.text((25,y), f"8 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "9" in line:
+				draw.text((25,y), f"9 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
+			elif "10" in line:
+				draw.text((25,y), f"10 - {line[2:]}", font=pdfMaker.normalFont, fill=self.textColor())
+				y += 45
 			else:
 				draw.text((10,y), line, font=pdfMaker.normalFont, fill=self.textColor())
 				y += 45
